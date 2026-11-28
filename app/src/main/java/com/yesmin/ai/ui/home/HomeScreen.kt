@@ -45,6 +45,7 @@ fun HomeScreen(
     onOpenSettings: () -> Unit = {},
     onOpenVoice: () -> Unit = {},
     onOpenControl: () -> Unit = {},
+    onOpenCalls: () -> Unit = {},
     viewModel: HomeViewModel = viewModel()
 ) {
     val greeting by viewModel.greeting.collectAsStateWithLifecycle()
@@ -149,9 +150,9 @@ fun HomeScreen(
                         onClick = onOpenControl
                     )
                     QuickActionCard(
-                        label = "Reminder",
+                        label = "Calls",
                         modifier = Modifier.weight(1f),
-                        onClick = { showComingSoon("Reminder Phase 9 mein aayega.") }
+                        onClick = onOpenCalls
                     )
                 }
             }
