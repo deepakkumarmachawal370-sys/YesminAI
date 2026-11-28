@@ -1,18 +1,23 @@
 package com.yesmin.ai.ui.navigation
 
+import android.net.Uri
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.yesmin.ai.data.prefs.OnboardingStore
+import com.yesmin.ai.ui.chat.ChatScreen
 import com.yesmin.ai.ui.home.HomeScreen
 import com.yesmin.ai.ui.onboarding.OnboardingScreen
 import com.yesmin.ai.ui.permissions.PermissionScreen
+import com.yesmin.ai.ui.settings.GeminiSettingsScreen
 import com.yesmin.ai.ui.splash.SplashScreen
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -22,6 +27,10 @@ object Routes {
     const val ONBOARDING = "onboarding"
     const val PERMISSIONS = "permissions"
     const val HOME = "home"
+    const val CHAT = "chat?msg={msg}"
+    const val SETTINGS = "settings"
+
+    fun chat(message: String = ""): String = "chat?msg=${Uri.encode(message)}"
 }
 
 @Composable
@@ -64,7 +73,29 @@ fun YesminNavHost() {
         }
 
         composable(Routes.HOME) {
-            HomeScreen()
+            HomeScreen(
+                onOpenChat = { message -> navController.navigate(Routes.chat(message)) },
+                onOpenSettings = { navController.navigate(Routes.SETTINGS) }
+            )
+        }
+
+        composable(
+            route = Routes.CHAT,
+            arguments = listOf(
+                navArgument("msg") {
+                    type = NavType.StringType
+                    defaultValue = ""
+                }
+            )
+        ) { entry ->
+            ChatScreen(
+                onBack = { navController.popBackStack() },
+                initialMessage = entry.arguments?.getString("msg").orEmpty()
+            )
+        }
+
+        composable(Routes.SETTINGS) {
+            GeminiSettingsScreen(onBack = { navController.popBackStack() })
         }
     }
 }

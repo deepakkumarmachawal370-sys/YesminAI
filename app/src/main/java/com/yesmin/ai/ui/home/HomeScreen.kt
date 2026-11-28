@@ -40,7 +40,11 @@ import com.yesmin.ai.ui.components.AiOrb
 import kotlinx.coroutines.launch
 
 @Composable
-fun HomeScreen(viewModel: HomeViewModel = viewModel()) {
+fun HomeScreen(
+    onOpenChat: (String) -> Unit = {},
+    onOpenSettings: () -> Unit = {},
+    viewModel: HomeViewModel = viewModel()
+) {
     val greeting by viewModel.greeting.collectAsStateWithLifecycle()
     val snackbarState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -78,7 +82,7 @@ fun HomeScreen(viewModel: HomeViewModel = viewModel()) {
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.primary
                     )
-                    TextButton(onClick = { showComingSoon("Settings baad ke phase mein aayenge.") }) {
+                    TextButton(onClick = onOpenSettings) {
                         Text("Settings")
                     }
                 }
@@ -113,10 +117,9 @@ fun HomeScreen(viewModel: HomeViewModel = viewModel()) {
                     Spacer(modifier = Modifier.width(8.dp))
                     Button(
                         onClick = {
-                            showComingSoon("Chat Phase 3 mein aayega.")
+                            onOpenChat(input.trim())
                             input = ""
-                        },
-                        enabled = input.isNotBlank()
+                        }
                     ) {
                         Text("Bhejo")
                     }
@@ -134,14 +137,14 @@ fun HomeScreen(viewModel: HomeViewModel = viewModel()) {
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     QuickActionCard(
+                        label = "Chat",
+                        modifier = Modifier.weight(1f),
+                        onClick = { onOpenChat("") }
+                    )
+                    QuickActionCard(
                         label = "YouTube",
                         modifier = Modifier.weight(1f),
                         onClick = { showComingSoon("YouTube kholna Phase 6 mein aayega.") }
-                    )
-                    QuickActionCard(
-                        label = "Search",
-                        modifier = Modifier.weight(1f),
-                        onClick = { showComingSoon("Search Phase 9 mein aayega.") }
                     )
                     QuickActionCard(
                         label = "Reminder",
