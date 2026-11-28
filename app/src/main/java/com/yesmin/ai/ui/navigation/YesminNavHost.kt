@@ -23,6 +23,7 @@ import com.yesmin.ai.ui.control.AppControlScreen
 import com.yesmin.ai.ui.calls.CallScreen
 import com.yesmin.ai.ui.coding.CodingScreen
 import com.yesmin.ai.ui.memory.MemoryScreen
+import com.yesmin.ai.ui.privacy.PrivacyScreen
 import com.yesmin.ai.ui.splash.SplashScreen
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -39,6 +40,7 @@ object Routes {
     const val CALLS = "calls"
     const val CODING = "coding"
     const val MEMORY = "memory"
+    const val PRIVACY = "privacy"
 
     fun chat(message: String = ""): String = "chat?msg=${Uri.encode(message)}"
 }
@@ -129,12 +131,17 @@ fun YesminNavHost() {
         composable(Routes.MEMORY) {
             MemoryScreen(
                 onBack = { navController.popBackStack() },
+                onOpenPrivacy = { navController.navigate(Routes.PRIVACY) },
                 onOpenConversation = {
                     navController.navigate(Routes.chat("")) {
                         popUpTo(Routes.MEMORY) { inclusive = true }
                     }
                 }
             )
+        }
+
+        composable(Routes.PRIVACY) {
+            PrivacyScreen(onBack = { navController.popBackStack() })
         }
 
         composable(Routes.SETTINGS) {

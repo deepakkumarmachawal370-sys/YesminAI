@@ -59,6 +59,14 @@ class LocalStore(context: Context) {
                 .put("updated", now())
                 .put("messages", JSONArray())
         )
+        val convs = root.arr("conversations")
+        if (convs.length() > MAX_CONVERSATIONS) {
+            val newest = convs.objects().sortedByDescending { it.optLong("updated") }
+                .take(MAX_CONVERSATIONS)
+            val kept = JSONArray()
+            newest.forEach { kept.put(it) }
+            root.put("conversations", kept)
+        }
         root.put("activeId", id)
         id
     }
@@ -192,5 +200,6 @@ class LocalStore(context: Context) {
 
     companion object {
         private val LOCK = Any()
+        private const val MAX_CONVERSATIONS = 100
     }
 }

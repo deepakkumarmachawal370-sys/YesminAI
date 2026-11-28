@@ -113,7 +113,7 @@ private class ExpressionParser(private val s: String) {
 /** Offline unit conversion like "5 km ko miles mein" or "10 c to f". */
 object UnitConverter {
 
-    private val regex = Regex("^([\\d.]+)\\s*([a-z]+)\\s*(?:ko|to|in|mein|me)\\s*([a-z]+)$")
+    private val regex = Regex("^([\\d.]+)\\s*([a-z]+)\\s*(?:ko|to|in|mein|me)\\s*([a-z]+)(?:\\s*(?:mein|me))?$")
 
     private val aliases = mapOf(
         "miles" to "mile", "kilometer" to "km", "kilometers" to "km", "kilo" to "kg",

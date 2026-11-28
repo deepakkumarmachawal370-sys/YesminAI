@@ -40,6 +40,7 @@ import com.yesmin.ai.core.data.Item
 fun MemoryScreen(
     onBack: () -> Unit,
     onOpenConversation: () -> Unit,
+    onOpenPrivacy: () -> Unit = {},
     viewModel: MemoryViewModel = viewModel()
 ) {
     val conversations by viewModel.conversations.collectAsStateWithLifecycle()
@@ -183,6 +184,10 @@ fun MemoryScreen(
                     }
                 }
             }
+        }
+
+        OutlinedButton(onClick = onOpenPrivacy, modifier = Modifier.fillMaxWidth()) {
+            Text("Privacy aur permissions")
         }
 
         SectionCard("Export aur reset") {
