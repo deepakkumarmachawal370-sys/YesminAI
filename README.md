@@ -1,22 +1,18 @@
-# YESMIN AI - Phase 1
+# YESMIN AI
 
-## GitHub par upload karna (Termux se)
-    pkg update && pkg install git
-    cd ~/YesminAI
-    git init
-    git add .
-    git commit -m "Phase 1: project skeleton"
-    git branch -M main
-    git remote add origin https://github.com/YOUR_USERNAME/YesminAI.git
-    git push -u origin main
+Personal Android AI assistant (Kotlin, Jetpack Compose, Gemini).
 
-GitHub password ki jagah Personal Access Token use karein.
+## Final APK kaise banayein
 
-## APK kaise milega
-1. GitHub repo ke Actions tab mein jayein.
-2. "Build APK" run green hone ka wait karein (3-6 min).
-3. Artifacts se "yesmin-debug-apk" download karein, unzip karke APK install karein.
+1. Termux mein signing key banayein (sirf ek baar):
+       keytool -genkeypair -v -keystore ~/yesmin-release.jks -alias yesmin -keyalg RSA -keysize 2048 -validity 10000
+2. GitHub repo → Settings → Secrets and variables → Actions mein ye secrets banayein:
+   - KEYSTORE_B64: `base64 -w 0 ~/yesmin-release.jks` ka output
+   - KEYSTORE_PASSWORD, KEY_PASSWORD: jo password aapne diya
+   - KEY_ALIAS: yesmin
+3. Push karein. Actions mein "Build APK" run se `yesmin-release-apk` download karein.
 
-## Phase 1 test
-- App dark navy screen par khulna chahiye.
-- "YESMIN AI" aur status line dikhni chahiye.
+**Important:** `yesmin-release.jks` file aur password ka backup rakhein. Ye kho gaya to app ke future updates install nahi honge.
+
+## Update kaise karein
+Har naye version se pehle `app/build.gradle.kts` mein `versionCode` ek se badhayein.

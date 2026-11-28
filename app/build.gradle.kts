@@ -12,13 +12,26 @@ android {
         applicationId = "com.yesmin.ai"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2.0-phase2"
+        versionCode = 100
+        versionName = "1.0.0"
+    }
+
+    signingConfigs {
+        create("release") {
+            // Values come from GitHub Actions secrets. Nothing secret is stored in this file.
+            System.getenv("KEYSTORE_PATH")?.let { path ->
+                storeFile = file(path)
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("release")
         }
     }
 
