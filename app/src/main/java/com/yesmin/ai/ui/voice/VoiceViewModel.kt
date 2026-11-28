@@ -9,6 +9,7 @@ import com.yesmin.ai.core.ai.GeminiProvider
 import com.yesmin.ai.core.ai.Role
 import com.yesmin.ai.core.voice.SpeechInput
 import com.yesmin.ai.core.control.DeviceCommands
+import com.yesmin.ai.core.tools.ToolRouter
 import com.yesmin.ai.core.voice.VoiceOutput
 import com.yesmin.ai.data.prefs.AiSettingsStore
 import com.yesmin.ai.data.prefs.VoiceSettingsStore
@@ -134,6 +135,12 @@ class VoiceViewModel(application: Application) : AndroidViewModel(application) {
         val deviceReply = DeviceCommands.tryHandle(getApplication<Application>(), text)
         if (deviceReply != null) {
             speakReply(deviceReply)
+            return
+        }
+
+        val toolReply = ToolRouter.handle(getApplication<Application>(), text)
+        if (toolReply != null) {
+            speakReply(toolReply)
             return
         }
 

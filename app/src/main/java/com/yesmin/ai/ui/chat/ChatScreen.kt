@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -40,6 +41,7 @@ import com.yesmin.ai.core.ai.Role
 fun ChatScreen(
     onBack: () -> Unit,
     initialMessage: String = "",
+    onOpenMemory: () -> Unit = {},
     viewModel: ChatViewModel = viewModel()
 ) {
     val messages by viewModel.messages.collectAsStateWithLifecycle()
@@ -71,6 +73,11 @@ fun ChatScreen(
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.primary
             )
+        }
+
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = { viewModel.startNewChat() }) { Text("Naya chat") }
+            OutlinedButton(onClick = onOpenMemory) { Text("Yaadein & history") }
         }
 
         if (messages.isEmpty()) {

@@ -22,6 +22,7 @@ import com.yesmin.ai.ui.voice.VoiceScreen
 import com.yesmin.ai.ui.control.AppControlScreen
 import com.yesmin.ai.ui.calls.CallScreen
 import com.yesmin.ai.ui.coding.CodingScreen
+import com.yesmin.ai.ui.memory.MemoryScreen
 import com.yesmin.ai.ui.splash.SplashScreen
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -37,6 +38,7 @@ object Routes {
     const val APP_CONTROL = "app_control"
     const val CALLS = "calls"
     const val CODING = "coding"
+    const val MEMORY = "memory"
 
     fun chat(message: String = ""): String = "chat?msg=${Uri.encode(message)}"
 }
@@ -87,7 +89,8 @@ fun YesminNavHost() {
                 onOpenVoice = { navController.navigate(Routes.VOICE) },
                 onOpenControl = { navController.navigate(Routes.APP_CONTROL) },
                 onOpenCalls = { navController.navigate(Routes.CALLS) },
-                onOpenCoding = { navController.navigate(Routes.CODING) }
+                onOpenCoding = { navController.navigate(Routes.CODING) },
+                onOpenMemory = { navController.navigate(Routes.MEMORY) }
             )
         }
 
@@ -102,7 +105,8 @@ fun YesminNavHost() {
         ) { entry ->
             ChatScreen(
                 onBack = { navController.popBackStack() },
-                initialMessage = entry.arguments?.getString("msg").orEmpty()
+                initialMessage = entry.arguments?.getString("msg").orEmpty(),
+                onOpenMemory = { navController.navigate(Routes.MEMORY) }
             )
         }
 
@@ -120,6 +124,17 @@ fun YesminNavHost() {
 
         composable(Routes.CODING) {
             CodingScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable(Routes.MEMORY) {
+            MemoryScreen(
+                onBack = { navController.popBackStack() },
+                onOpenConversation = {
+                    navController.navigate(Routes.chat("")) {
+                        popUpTo(Routes.MEMORY) { inclusive = true }
+                    }
+                }
+            )
         }
 
         composable(Routes.SETTINGS) {

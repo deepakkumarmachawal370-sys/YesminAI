@@ -47,6 +47,7 @@ fun HomeScreen(
     onOpenControl: () -> Unit = {},
     onOpenCalls: () -> Unit = {},
     onOpenCoding: () -> Unit = {},
+    onOpenMemory: () -> Unit = {},
     viewModel: HomeViewModel = viewModel()
 ) {
     val greeting by viewModel.greeting.collectAsStateWithLifecycle()
@@ -86,6 +87,9 @@ fun HomeScreen(
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.primary
                     )
+                    TextButton(onClick = onOpenMemory) {
+                        Text("Yaadein")
+                    }
                     TextButton(onClick = onOpenSettings) {
                         Text("Settings")
                     }
