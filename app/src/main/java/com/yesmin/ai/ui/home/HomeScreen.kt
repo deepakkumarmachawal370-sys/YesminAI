@@ -46,6 +46,7 @@ fun HomeScreen(
     onOpenVoice: () -> Unit = {},
     onOpenControl: () -> Unit = {},
     onOpenCalls: () -> Unit = {},
+    onOpenCoding: () -> Unit = {},
     viewModel: HomeViewModel = viewModel()
 ) {
     val greeting by viewModel.greeting.collectAsStateWithLifecycle()
@@ -153,6 +154,11 @@ fun HomeScreen(
                         label = "Calls",
                         modifier = Modifier.weight(1f),
                         onClick = onOpenCalls
+                    )
+                    QuickActionCard(
+                        label = "Code",
+                        modifier = Modifier.weight(1f),
+                        onClick = onOpenCoding
                     )
                 }
             }

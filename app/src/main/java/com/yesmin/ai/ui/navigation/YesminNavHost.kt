@@ -21,6 +21,7 @@ import com.yesmin.ai.ui.settings.GeminiSettingsScreen
 import com.yesmin.ai.ui.voice.VoiceScreen
 import com.yesmin.ai.ui.control.AppControlScreen
 import com.yesmin.ai.ui.calls.CallScreen
+import com.yesmin.ai.ui.coding.CodingScreen
 import com.yesmin.ai.ui.splash.SplashScreen
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -35,6 +36,7 @@ object Routes {
     const val VOICE = "voice"
     const val APP_CONTROL = "app_control"
     const val CALLS = "calls"
+    const val CODING = "coding"
 
     fun chat(message: String = ""): String = "chat?msg=${Uri.encode(message)}"
 }
@@ -84,7 +86,8 @@ fun YesminNavHost() {
                 onOpenSettings = { navController.navigate(Routes.SETTINGS) },
                 onOpenVoice = { navController.navigate(Routes.VOICE) },
                 onOpenControl = { navController.navigate(Routes.APP_CONTROL) },
-                onOpenCalls = { navController.navigate(Routes.CALLS) }
+                onOpenCalls = { navController.navigate(Routes.CALLS) },
+                onOpenCoding = { navController.navigate(Routes.CODING) }
             )
         }
 
@@ -113,6 +116,10 @@ fun YesminNavHost() {
 
         composable(Routes.CALLS) {
             CallScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable(Routes.CODING) {
+            CodingScreen(onBack = { navController.popBackStack() })
         }
 
         composable(Routes.SETTINGS) {
