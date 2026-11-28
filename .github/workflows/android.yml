@@ -1,3 +1,4 @@
+
 name: Build APK
 
 on:
@@ -22,6 +23,9 @@ jobs:
       - name: Run unit tests
         run: gradle :app:testDebugUnitTest
 
+      - name: Build debug APK
+        run: gradle :app:assembleDebug
+
       - name: Decode signing key from secret
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
@@ -35,7 +39,15 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: gradle :app:assembleRelease
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: yesmin-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+
+      - name: Upload release APK
+        uses: actions/upload-artifact@v4
         with:
           name: yesmin-release-apk
           path: app/build/outputs/apk/release/*.apk
+
