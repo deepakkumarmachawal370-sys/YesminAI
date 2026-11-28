@@ -43,6 +43,7 @@ import kotlinx.coroutines.launch
 fun HomeScreen(
     onOpenChat: (String) -> Unit = {},
     onOpenSettings: () -> Unit = {},
+    onOpenVoice: () -> Unit = {},
     viewModel: HomeViewModel = viewModel()
 ) {
     val greeting by viewModel.greeting.collectAsStateWithLifecycle()
@@ -97,7 +98,7 @@ fun HomeScreen(
                 )
 
                 Button(
-                    onClick = { showComingSoon("Voice Phase 4 mein aayega.") },
+                    onClick = onOpenVoice,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text("Bolkar batayein")
