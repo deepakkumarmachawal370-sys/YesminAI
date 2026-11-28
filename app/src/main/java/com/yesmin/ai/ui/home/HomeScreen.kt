@@ -44,6 +44,7 @@ fun HomeScreen(
     onOpenChat: (String) -> Unit = {},
     onOpenSettings: () -> Unit = {},
     onOpenVoice: () -> Unit = {},
+    onOpenControl: () -> Unit = {},
     viewModel: HomeViewModel = viewModel()
 ) {
     val greeting by viewModel.greeting.collectAsStateWithLifecycle()
@@ -143,9 +144,9 @@ fun HomeScreen(
                         onClick = { onOpenChat("") }
                     )
                     QuickActionCard(
-                        label = "YouTube",
+                        label = "Control",
                         modifier = Modifier.weight(1f),
-                        onClick = { showComingSoon("YouTube kholna Phase 6 mein aayega.") }
+                        onClick = onOpenControl
                     )
                     QuickActionCard(
                         label = "Reminder",

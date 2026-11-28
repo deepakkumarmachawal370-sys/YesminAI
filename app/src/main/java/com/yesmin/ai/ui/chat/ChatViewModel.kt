@@ -7,6 +7,7 @@ import com.yesmin.ai.core.ai.ChatMessage
 import com.yesmin.ai.core.ai.GeminiException
 import com.yesmin.ai.core.ai.GeminiProvider
 import com.yesmin.ai.core.ai.Role
+import com.yesmin.ai.core.control.DeviceCommands
 import com.yesmin.ai.data.prefs.AiSettingsStore
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -44,6 +45,13 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     fun send(text: String) {
         val clean = text.trim()
         if (clean.isEmpty() || _sending.value) return
+
+        val deviceReply = DeviceCommands.tryHandle(getApplication<Application>(), clean)
+        if (deviceReply != null) {
+            addMessage(Role.USER, clean)
+            addMessage(Role.ASSISTANT, deviceReply)
+            return
+        }
 
         viewModelScope.launch {
             val settings = store.settings.first()

@@ -8,6 +8,7 @@ import com.yesmin.ai.core.ai.GeminiException
 import com.yesmin.ai.core.ai.GeminiProvider
 import com.yesmin.ai.core.ai.Role
 import com.yesmin.ai.core.voice.SpeechInput
+import com.yesmin.ai.core.control.DeviceCommands
 import com.yesmin.ai.core.voice.VoiceOutput
 import com.yesmin.ai.data.prefs.AiSettingsStore
 import com.yesmin.ai.data.prefs.VoiceSettingsStore
@@ -129,6 +130,12 @@ class VoiceViewModel(application: Application) : AndroidViewModel(application) {
 
     private fun onUserSpoke(text: String) {
         _ui.update { it.copy(state = VoiceState.THINKING, lastUser = text, partial = "", status = "") }
+
+        val deviceReply = DeviceCommands.tryHandle(getApplication<Application>(), text)
+        if (deviceReply != null) {
+            speakReply(deviceReply)
+            return
+        }
 
         viewModelScope.launch {
             val settings = aiStore.settings.first()

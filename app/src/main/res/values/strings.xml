@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">YESMIN AI</string>
+    <string name="accessibility_label">YESMIN Screen Control</string>
+    <string name="accessibility_description">YESMIN aapke bolne par screen par tap, scroll aur padhne ke liye ye permission chahti hai. Ye sirf aapke command par kaam karti hai.</string>
 </resources>
