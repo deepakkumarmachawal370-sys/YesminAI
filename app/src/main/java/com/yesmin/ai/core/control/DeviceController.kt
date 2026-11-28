@@ -1,11 +1,15 @@
 package com.yesmin.ai.core.control
 
+import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 
 /** Runs device commands. Sensitive taps must be confirmed by the user first. */
 class DeviceController(private val context: Context) {
 
     private val launcher = AppLauncher(context)
+    private val media = MediaControl(context)
 
     fun needsConfirmation(command: DeviceCommand): Boolean {
         if (command !is DeviceCommand.TapText) return false
@@ -51,6 +55,12 @@ class DeviceController(private val context: Context) {
                 "Koi text field focus mein nahi hai, ya ye password field hai."
             }
         }
+
+        is DeviceCommand.YouTubeSearch -> youTubeSearch(command.query)
+
+        is DeviceCommand.Media -> media.perform(command.action)
+
+        is DeviceCommand.Volume -> media.adjustVolume(command.up)
     }
 
     private fun openApp(name: String): String {
@@ -61,6 +71,22 @@ class DeviceController(private val context: Context) {
             "${app.label} khol rahi hoon."
         } else {
             "${app.label} ko khol nahi paayi."
+        }
+    }
+
+    /**
+     * Opens YouTube's search page. If the YouTube app is installed, Android opens
+     * it there; otherwise the browser opens. No YouTube API key or login is needed.
+     */
+    private fun youTubeSearch(query: String): String {
+        if (query.isBlank()) return "YouTube par kya search karna hai?"
+        val uri = Uri.parse("https://www.youtube.com/results?search_query=" + Uri.encode(query))
+        val intent = Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        return try {
+            context.startActivity(intent)
+            "YouTube par \"$query\" search kar rahi hoon."
+        } catch (e: ActivityNotFoundException) {
+            "YouTube ya browser app nahi mili."
         }
     }
 

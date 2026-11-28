@@ -2,6 +2,7 @@ package com.yesmin.ai.ui.control
 
 import android.content.Intent
 import android.provider.Settings
+import com.yesmin.ai.core.control.MediaControl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -45,6 +46,7 @@ fun AppControlScreen(
     val connected by viewModel.connected.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var input by remember { mutableStateOf("") }
+    val mediaAccess = MediaControl(context).hasNotificationAccess()
 
     pending?.let { command ->
         AlertDialog(
@@ -147,6 +149,32 @@ fun AppControlScreen(
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurface
                         )
+                    }
+                }
+            }
+        }
+
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+        ) {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = if (mediaAccess) "Media control: ON" else "Media control: OFF",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    text = "Play, pause, next aur previous ke liye Notification access chahiye. " +
+                        "YESMIN notifications nahi padhti, sirf media controls use karti hai.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)
+                )
+                if (!mediaAccess) {
+                    Button(onClick = {
+                        context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+                    }) {
+                        Text("Notification access kholein")
                     }
                 }
             }
