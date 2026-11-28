@@ -7,6 +7,6 @@ import kotlinx.coroutines.flow.asStateFlow
 
 class HomeViewModel : ViewModel() {
 
-    private val _status = MutableStateFlow("Phase 1 skeleton ready. Voice and AI come in later phases.")
-    val status: StateFlow<String> = _status.asStateFlow()
+    private val _greeting = MutableStateFlow("Namaste! Main YESMIN hoon. Batao, aaj kya kaam karna hai?")
+    val greeting: StateFlow<String> = _greeting.asStateFlow()
 }

@@ -1,0 +1,70 @@
+package com.yesmin.ai.ui.navigation
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.yesmin.ai.data.prefs.OnboardingStore
+import com.yesmin.ai.ui.home.HomeScreen
+import com.yesmin.ai.ui.onboarding.OnboardingScreen
+import com.yesmin.ai.ui.permissions.PermissionScreen
+import com.yesmin.ai.ui.splash.SplashScreen
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+
+object Routes {
+    const val SPLASH = "splash"
+    const val ONBOARDING = "onboarding"
+    const val PERMISSIONS = "permissions"
+    const val HOME = "home"
+}
+
+@Composable
+fun YesminNavHost() {
+    val navController = rememberNavController()
+    val context = LocalContext.current
+    val store = remember { OnboardingStore(context.applicationContext) }
+    val scope = rememberCoroutineScope()
+
+    val onboardingDone by store.onboardingDone
+        .map<Boolean, Boolean?> { it }
+        .collectAsStateWithLifecycle(initialValue = null)
+
+    NavHost(navController = navController, startDestination = Routes.SPLASH) {
+
+        composable(Routes.SPLASH) {
+            SplashScreen(ready = onboardingDone != null) {
+                val next = if (onboardingDone == true) Routes.HOME else Routes.ONBOARDING
+                navController.navigate(next) {
+                    popUpTo(Routes.SPLASH) { inclusive = true }
+                }
+            }
+        }
+
+        composable(Routes.ONBOARDING) {
+            OnboardingScreen(
+                onFinish = { navController.navigate(Routes.PERMISSIONS) }
+            )
+        }
+
+        composable(Routes.PERMISSIONS) {
+            PermissionScreen(
+                onContinue = {
+                    scope.launch { store.setOnboardingDone(true) }
+                    navController.navigate(Routes.HOME) {
+                        popUpTo(navController.graph.id) { inclusive = true }
+                    }
+                }
+            )
+        }
+
+        composable(Routes.HOME) {
+            HomeScreen()
+        }
+    }
+}
